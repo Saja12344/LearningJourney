@@ -29,9 +29,30 @@
 		A867FCDF2EA0E7EF00CA9BA9 /* LearningJourneyUITests.xctest */ = {isa = PBXFileReference; explicitFileType = wrapper.cfbundle; includeInIndex = 0; path = LearningJourneyUITests.xctest; sourceTree = BUILT_PRODUCTS_DIR; };
 /* End PBXFileReference section */
 
+/* Begin PBXFileSystemSynchronizedBuildFileExceptionSet section */
+		A8383E272EABBF0D00E18354 /* Exceptions for "LearningJourney" folder in "LearningJourney" target */ = {
+			isa = PBXFileSystemSynchronizedBuildFileExceptionSet;
+			membershipExceptions = (
+				EditView.swift,
+			);
+			target = A867FCC72EA0E7ED00CA9BA9 /* LearningJourney */;
+		};
+		A8383E282EABBF0D00E18354 /* Exceptions for "LearningJourney" folder in "LearningJourneyTests" target */ = {
+			isa = PBXFileSystemSynchronizedBuildFileExceptionSet;
+			membershipExceptions = (
+				EditView.swift,
+			);
+			target = A867FCD42EA0E7EF00CA9BA9 /* LearningJourneyTests */;
+		};
+/* End PBXFileSystemSynchronizedBuildFileExceptionSet section */
+
 /* Begin PBXFileSystemSynchronizedRootGroup section */
 		A867FCCA2EA0E7ED00CA9BA9 /* LearningJourney */ = {
 			isa = PBXFileSystemSynchronizedRootGroup;
+			exceptions = (
+				A8383E272EABBF0D00E18354 /* Exceptions for "LearningJourney" folder in "LearningJourney" target */,
+				A8383E282EABBF0D00E18354 /* Exceptions for "LearningJourney" folder in "LearningJourneyTests" target */,
+			);
 			path = LearningJourney;
 			sourceTree = "<group>";
 		};

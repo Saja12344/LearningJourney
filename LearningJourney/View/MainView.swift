@@ -6,65 +6,38 @@
 //
 
 import SwiftUI
-import Combine
 
 struct MainView: View {
     @State private var learnedState: LearnedState = .notLearned
     @State private var isFreezeButtonPressed = false
-    @StateObject var manager: StreakManager
+    @StateObject var manager: StreakViewModel
     @Binding var showMonthPicker: Bool
-    let learningTopic: String // 👈 خليها ثابتة هنا (مو State ولا Binding)
+    let learningTopic: String
 
-//    @Published var learnedDates: Set<Date> = []
-//    @Published var freezedDates: Set<Date> = []
-//
-//    let isLearned = manager.learnedDates.contains(day)
-
-
-      // ✅ نسمح بتمرير المانجر من الشاشة السابقة
-      // وإذا ما انمرّر، نستخدم القيمة الافتراضية (أسبوع)
-
-    
-    @MainActor
-    init(manager: StreakManager = StreakManager(duration: .week),
-         showMonthPicker: Binding<Bool> = .constant(false),
-         learningTopic: String
-
-){
-        _manager = StateObject(wrappedValue: manager)
-        _showMonthPicker = showMonthPicker
-        self.learningTopic = learningTopic // ✅ الآن تمام
-
-   
-    }
-
-
-
+    init(manager: StreakViewModel = StreakViewModel(duration: .week),
+             showMonthPicker: Binding<Bool> = .constant(false),
+             learningTopic: String) {
+            _showMonthPicker = showMonthPicker
+            self.learningTopic = learningTopic
+        _manager = StateObject(wrappedValue: manager) // ✅ استخدم الممرر وليس إنشاء جديد
+        }
     enum LearnedState { case notLearned, learned, freezed }
-
-    
 
     var body: some View {
         NavigationStack {
             ZStack {
                 Color.black.ignoresSafeArea()
-                
+
                 VStack(spacing: 18) {
                     CalendarCardView(manager: manager, learningTopic: learningTopic)
-                    
-                    
-                    // MARK: Big Circle
+
                     Button(action: handleCircleTap) {
-                        
                         ZStack {
                             Circle()
-                            
-                            //                            manager.markAsLearned(date: Date())
                                 .fill(bigCircleFill(for: learnedState))
                                 .overlay(Circle().stroke(bigCircleStroke(for: learnedState), lineWidth: 1.5))
-                            
                                 .frame(width: 270, height: 270)
-                            
+
                             Text(bigCircleTitle(for: learnedState))
                                 .font(.system(size: 40, weight: .bold))
                                 .foregroundColor(bigCircleText(for: learnedState))
@@ -73,15 +46,13 @@ struct MainView: View {
                     }
                     .buttonStyle(.plain)
                     .padding(.top, 25)
-                    
-                    // MARK: Freeze Button
+
                     Button {
                         withAnimation(.easeInOut(duration: 0.2)) { isFreezeButtonPressed.toggle() }
                         DispatchQueue.main.asyncAfter(deadline: .now() + 0.25) {
                             isFreezeButtonPressed = false
-                            manager.toggleFreeze() // ⚡️ نعدل على الـ manager مباشرة
-                            learnedState = .freezed // ⚡️ تحديث الحالة للدائرة
-                            
+                            manager.toggleFreeze()
+                            learnedState = .freezed
                         }
                     } label: {
                         Text("Log as Freezed")
@@ -92,30 +63,23 @@ struct MainView: View {
                             .background(isFreezeButtonPressed ? Gradients.freezePressed : Gradients.freezeNormal)
                             .clipShape(Capsule())
                             .overlay(Capsule().stroke(Gradients.capsuleStroke, lineWidth: 1.2))
-                        
                     }
-                    
                     .disabled(manager.isFreezeDisabled)
                     .opacity(manager.isFreezeDisabled ? 0.5 : 1)
-                    
+
                     Text("\(manager.freezesUsed) out of \(manager.maxFreezes) Freezes used")
                         .font(.system(size: 13))
                         .foregroundColor(.gray)
                         .padding(.bottom, 6)
-                    
-                    
+
                     Spacer()
                 }
             }
-            
-         
         }
-        
     }
 
     // MARK: - Actions
     private func handleCircleTap() {
-
         switch learnedState {
         case .notLearned:
             manager.markAsLearned()
@@ -160,7 +124,9 @@ struct MainView: View {
         case .freezed: return "Day\nFreezed"
         }
     }
-    
 }
 
-#Preview { MainView(learningTopic: "") }
+#Preview {
+    MainView(
+             learningTopic: "SwiftUI")
+}

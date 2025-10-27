@@ -12,24 +12,19 @@ struct Onboarding: View {
     @State var learningTopic = ""
     @State private var selectedPeriod: String? = "Week"
     @State private var moveToMain = false
-
-  
-
+    @State private var selectedViewModel: StreakViewModel?
+    
+    
     var body: some View {
         NavigationStack {
             ZStack {
                 Color.black.ignoresSafeArea()
-
+                
                 VStack {
-                    ZStack {
-                        Circle()
-                            .fill(Color(hex: "#613814").opacity(0.2))
-                            .background(
-                                Circle()
-                                    .fill(Color.black.opacity(0.8))
-                                    .blur(radius: 62)
-                                    .blendMode(.softLight)
-                                    .blendMode(.overlay)
+                    // MARK: - Circle flame icon
+                    ZStack { Circle() .
+                        fill(Color("#613814")
+                            .opacity(0.2)) .background( Circle() .fill(Color.black.opacity(0.8)) .blur(radius: 62) .blendMode(.softLight) .blendMode(.overlay)
                             )
                             .overlay(
                                 Circle()
@@ -60,8 +55,9 @@ struct Onboarding: View {
                             .font(.system(size: 36, weight: .bold))
                             .foregroundColor(Color(red: 255/255, green: 146/255, blue: 48/255))
                     }
-                    .padding(.bottom, 30)
+                    .padding(.top, 90)
                     
+                    // MARK: - Text + Input
                     VStack(alignment: .leading) {
                         Text("Hello Learner")
                             .font(.largeTitle.bold())
@@ -77,7 +73,7 @@ struct Onboarding: View {
                         
                         ZStack(alignment: .leading) {
                             if learningTopic.isEmpty {
-                                Text("Wirte your goal here")
+                                Text("Write your goal here")
                                     .foregroundColor(Color.gray)
                                     .padding(.vertical, 8)
                                     .padding(.horizontal, 4)
@@ -99,8 +95,7 @@ struct Onboarding: View {
                             .foregroundColor(.white)
                             .font(.title3.bold())
                         
-                        
-                        
+                        // MARK: - Period buttons
                         HStack(spacing: 8) {
                             Button("Week") { selectedPeriod = "Week" }
                                 .applySelection(isSelected: selectedPeriod == "Week")
@@ -109,25 +104,21 @@ struct Onboarding: View {
                             Button("Year") { selectedPeriod = "Year" }
                                 .applySelection(isSelected: selectedPeriod == "Year")
                         }
-                    
-                            NavigationLink(
-                                destination: MainView(manager: {
-                                    let duration = StreakManager.durationFromString(selectedPeriod ?? "Week")
-                                    
-                                    let manager = StreakManager(duration: duration)
-                                    manager.freezesUsed = 0
-                                    manager.freezedDates = []   // ⚡️ مهم
-                                    return manager
-                                   
-                                    
-// <-- ممرّر كـ Binding
-                                }(),
-                                learningTopic: learningTopic
-             )
-
-                                .navigationBarBackButtonHidden(true),
-                                isActive: $moveToMain
-                            ) {
+                        
+                        // MARK: - Start button
+                        VStack {
+                            Button(action: {
+                                guard !learningTopic.trimmingCharacters(in: .whitespaces).isEmpty else { return }
+                                
+                                // تحويل الاختيار إلى Duration
+                                let duration = StreakViewModel.durationFromString(selectedPeriod ?? "Week")
+                                let manager = StreakViewModel(duration: duration)
+                                manager.resetStreak()
+                                
+                                // حفظ ViewModel للانتقال
+                                selectedViewModel = manager
+                                moveToMain = true
+                            }) {
                                 Text("Start Learning")
                                     .frame(width: 182, height: 48)
                                     .fontWeight(.bold)
@@ -135,23 +126,28 @@ struct Onboarding: View {
                                     .glassEffect(.clear.tint(Color(hex: "#FF9230").opacity(0.9)))
                                     .clipShape(Capsule())
                             }
-                            
                             .padding(.top, 150)
                             .padding(.horizontal, 80)
-  
-                    }}
-                .padding(.horizontal)
-                .background(Color.black)
-
+                            .disabled(learningTopic.trimmingCharacters(in: .whitespaces).isEmpty)
+                            .opacity(learningTopic.trimmingCharacters(in: .whitespaces).isEmpty ? 0.6 : 1)
+                        }
+                        // MARK: - Navigation Destination
+                        .navigationDestination(isPresented: $moveToMain) {
+                            if let vm = selectedViewModel {
+                                MainView(manager: vm, learningTopic: learningTopic)
+                                    .navigationBarBackButtonHidden(true)
+                            }
+                        }
+                    }
+                    .padding(.horizontal)
+                }
             }
-
         }
+    }}
 
-    }
     
-}
-
-
+    
+    
 
 // HEX Color helper
 extension Color {
@@ -181,4 +177,3 @@ extension View {
 #Preview {
     Onboarding()
 }
-

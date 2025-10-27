@@ -1,0 +1,38 @@
+{
+  "configurations" : [
+    {
+      "id" : "FA0966E5-BDE7-4173-B414-A7299365CF2B",
+      "name" : "Test Scheme Action",
+      "options" : {
+
+      }
+    }
+  ],
+  "defaultOptions" : {
+    "performanceAntipatternCheckerEnabled" : true,
+    "targetForVariableExpansion" : {
+      "containerPath" : "container:LearningJourney.xcodeproj",
+      "identifier" : "A867FCC72EA0E7ED00CA9BA9",
+      "name" : "LearningJourney"
+    }
+  },
+  "testTargets" : [
+    {
+      "parallelizable" : true,
+      "target" : {
+        "containerPath" : "container:LearningJourney.xcodeproj",
+        "identifier" : "A867FCD42EA0E7EF00CA9BA9",
+        "name" : "LearningJourneyTests"
+      }
+    },
+    {
+      "parallelizable" : true,
+      "target" : {
+        "containerPath" : "container:LearningJourney.xcodeproj",
+        "identifier" : "A867FCDE2EA0E7EF00CA9BA9",
+        "name" : "LearningJourneyUITests"
+      }
+    }
+  ],
+  "version" : 1
+}

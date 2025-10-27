@@ -6,6 +6,20 @@
 	objectVersion = 77;
 	objects = {
 
+/* Begin PBXBuildRule section */
+		A8F90DE92EAE6D5B0088B76A /* PBXBuildRule */ = {
+			isa = PBXBuildRule;
+			compilerSpec = com.apple.compilers.proxy.script;
+			fileType = pattern.proxy;
+			inputFiles = (
+			);
+			isEditable = 1;
+			outputFiles = (
+			);
+			script = "# Type a script or drag a script file from your workspace to insert its path.\n";
+		};
+/* End PBXBuildRule section */
+
 /* Begin PBXContainerItemProxy section */
 		A867FCD62EA0E7EF00CA9BA9 /* PBXContainerItemProxy */ = {
 			isa = PBXContainerItemProxy;
@@ -33,16 +47,9 @@
 		A8383E272EABBF0D00E18354 /* Exceptions for "LearningJourney" folder in "LearningJourney" target */ = {
 			isa = PBXFileSystemSynchronizedBuildFileExceptionSet;
 			membershipExceptions = (
-				EditView.swift,
+				View/StreakView.swift,
 			);
 			target = A867FCC72EA0E7ED00CA9BA9 /* LearningJourney */;
-		};
-		A8383E282EABBF0D00E18354 /* Exceptions for "LearningJourney" folder in "LearningJourneyTests" target */ = {
-			isa = PBXFileSystemSynchronizedBuildFileExceptionSet;
-			membershipExceptions = (
-				EditView.swift,
-			);
-			target = A867FCD42EA0E7EF00CA9BA9 /* LearningJourneyTests */;
 		};
 /* End PBXFileSystemSynchronizedBuildFileExceptionSet section */
 
@@ -51,7 +58,6 @@
 			isa = PBXFileSystemSynchronizedRootGroup;
 			exceptions = (
 				A8383E272EABBF0D00E18354 /* Exceptions for "LearningJourney" folder in "LearningJourney" target */,
-				A8383E282EABBF0D00E18354 /* Exceptions for "LearningJourney" folder in "LearningJourneyTests" target */,
 			);
 			path = LearningJourney;
 			sourceTree = "<group>";
@@ -125,6 +131,7 @@
 				A867FCC62EA0E7ED00CA9BA9 /* Resources */,
 			);
 			buildRules = (
+				A8F90DE92EAE6D5B0088B76A /* PBXBuildRule */,
 			);
 			dependencies = (
 			);
@@ -152,6 +159,7 @@
 				A867FCD72EA0E7EF00CA9BA9 /* PBXTargetDependency */,
 			);
 			fileSystemSynchronizedGroups = (
+				A867FCCA2EA0E7ED00CA9BA9 /* LearningJourney */,
 				A867FCD82EA0E7EF00CA9BA9 /* LearningJourneyTests */,
 			);
 			name = LearningJourneyTests;
